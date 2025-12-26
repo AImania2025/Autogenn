@@ -1,0 +1,84 @@
+pip install streamlit
+pip install -"autogen-agentchat"
+pip install "autogen-ext[openai]"  # for OpenAI models
+pip install python-dotenv  # for API keys
+
+
+
+
+app.py file
+
+import streamlit as st
+from autogen_agentchat.ui import Console
+
+st.title("ERP Content Autogen App")
+
+erp_query = st.text_input("Enter ERP topic seed:")
+
+if st.button("Generate Content"):
+    with st.spinner("Running agents..."):
+        # run team sequentially
+        result = team.run(erp_query)
+
+        st.subheader("Trend Summary")
+        st.write(result[0])
+
+        st.subheader("Generated Content")
+        st.write(result[1])
+
+        st.subheader("SEO Feedback")
+        st.write(result[2])
+
+
+Autogen Team Setup
+
+from autogen_agentchat.teams import SequentialGroupChat
+
+agents = [
+    ERPTrendAgent(name="TrendAgent"),
+    ERPContentAgent(name="WriterAgent"),
+    SEOAgent(name="SEOAgent")
+]
+
+team = SequentialGroupChat(agents)
+
+
+
+Streamlit UI
+
+
+import streamlit as st
+from autogen_agentchat.ui import Console
+
+st.title("ERP Content Autogen App")
+
+erp_query = st.text_input("Enter ERP topic seed:")
+
+if st.button("Generate Content"):
+    with st.spinner("Running agents..."):
+        # run team sequentially
+        result = team.run(erp_query)
+
+        st.subheader("Trend Summary")
+        st.write(result[0])
+
+        st.subheader("Generated Content")
+        st.write(result[1])
+
+        st.subheader("SEO Feedback")
+        st.write(result[2])
+
+
+
+documents referenced on :
+
+Installation & Quickstart
+
+Custom agents
+
+Team patterns (Sequential/Group Chat)
+
+Memory and RAG
+
+Logging & Observability
+
